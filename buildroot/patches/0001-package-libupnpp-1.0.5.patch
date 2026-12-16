@@ -1,0 +1,23 @@
+diff -Naur buildroot-2026.11.org/package/libupnpp/libupnpp.hash buildroot-2026.11/package/libupnpp/libupnpp.hash
+--- buildroot-2026.11.org/package/libupnpp/libupnpp.hash	2026-12-16 16:10:55.524307187 +0100
++++ buildroot-2026.11/package/libupnpp/libupnpp.hash	2026-12-16 16:27:21.565000000 +0100
+@@ -1,5 +1,5 @@
+-# From https://www.lesbonscomptes.com/upmpdcli/downloads/libupnpp-1.0.3.tar.gz.sha256
+-sha256  d3b201619a84837279dc46eeb7ccaaa7960d4372db11b43cf2b143b5d9bd322e  libupnpp-1.0.3.tar.gz
++# From https://www.lesbonscomptes.com/upmpdcli/downloads/libupnpp-1.0.5.tar.gz.sha256
++sha256  f83da1bfde4823bb079ce228a2c9abd695274ae572758dbb02159184db150dd0  libupnpp-1.0.5.tar.gz
+ 
+ # Hash for license file:
+ sha256  00a89b0d18aacd4114decf79122db87bf35bddaf2bc50e383c9c9f4c263390b2  COPYING
+diff -Naur buildroot-2026.11.org/package/libupnpp/libupnpp.mk buildroot-2026.11/package/libupnpp/libupnpp.mk
+--- buildroot-2026.11.org/package/libupnpp/libupnpp.mk	2026-12-16 16:10:55.524314210 +0100
++++ buildroot-2026.11/package/libupnpp/libupnpp.mk	2026-12-16 16:27:01.626000000 +0100
+@@ -4,7 +4,7 @@
+ #
+ ################################################################################
+ 
+-LIBUPNPP_VERSION = 1.0.3
++LIBUPNPP_VERSION = 1.0.5
+ LIBUPNPP_SITE = https://www.lesbonscomptes.com/upmpdcli/downloads
+ LIBUPNPP_LICENSE = LGPL-2.1+
+ LIBUPNPP_LICENSE_FILES = COPYING

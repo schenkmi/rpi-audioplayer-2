@@ -1,0 +1,23 @@
+diff -Naur buildroot-2026.11.org/package/libnpupnp/libnpupnp.hash buildroot-2026.11/package/libnpupnp/libnpupnp.hash
+--- buildroot-2026.11.org/package/libnpupnp/libnpupnp.hash	2026-12-16 16:10:55.519081712 +0100
++++ buildroot-2026.11/package/libnpupnp/libnpupnp.hash	2026-12-16 16:30:27.955000000 +0100
+@@ -1,5 +1,5 @@
+-# From https://www.lesbonscomptes.com/upmpdcli/downloads/libnpupnp-6.3.0.tar.gz.sha256
+-sha256  082d999178291ed45ae24c3fd9e781120d3ec94d61d11121e5bac90c69365cda  libnpupnp-6.3.0.tar.gz
++# From https://www.lesbonscomptes.com/upmpdcli/downloads/libnpupnp-6.3.3.tar.gz.sha256
++sha256  4cbe4fcb1c4e44c3d1124ed75ec0c201adb4c332fd79a969f2eef94c109bfa8e  libnpupnp-6.3.3.tar.gz
+ 
+ # Hash for license file:
+ sha256  c8b99423cad48bb44e2cf52a496361404290865eac259a82da6d1e4331ececb3  COPYING
+diff -Naur buildroot-2026.11.org/package/libnpupnp/libnpupnp.mk buildroot-2026.11/package/libnpupnp/libnpupnp.mk
+--- buildroot-2026.11.org/package/libnpupnp/libnpupnp.mk	2026-12-16 16:10:55.519088485 +0100
++++ buildroot-2026.11/package/libnpupnp/libnpupnp.mk	2026-12-16 16:29:51.330000000 +0100
+@@ -4,7 +4,7 @@
+ #
+ ################################################################################
+ 
+-LIBNPUPNP_VERSION = 6.3.0
++LIBNPUPNP_VERSION = 6.3.3
+ LIBNPUPNP_SITE = https://www.lesbonscomptes.com/upmpdcli/downloads
+ LIBNPUPNP_LICENSE = BSD-3-Clause
+ LIBNPUPNP_LICENSE_FILES = COPYING

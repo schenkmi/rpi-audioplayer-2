@@ -32,6 +32,15 @@ sudo dd if=RPI3_64-sdcard.img of=/dev/sdX bs=1M conv=fdatasync status=progress
 
 # Releases
 
+## 2026.12.16
+
+Buildroot: 2026.11
+upmpdcli:  1.10.2
+libupnpp:  1.0.5
+libnpupnp: 6.3.3
+mpd:       0.25.2
+mpd-mpc:   0.36
+
 ## 2026.09.25
 
 Buildroot: 2026.08
