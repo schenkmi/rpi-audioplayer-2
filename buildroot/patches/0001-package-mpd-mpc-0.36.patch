@@ -1,0 +1,20 @@
+diff -Naur buildroot-2026.11.org/package/mpd-mpc/mpd-mpc.hash buildroot-2026.11/package/mpd-mpc/mpd-mpc.hash
+--- buildroot-2026.11.org/package/mpd-mpc/mpd-mpc.hash	2026-12-16 16:10:55.536009374 +0100
++++ buildroot-2026.11/package/mpd-mpc/mpd-mpc.hash	2026-12-16 16:19:23.595000000 +0100
+@@ -1,3 +1,3 @@
+ # Locally calculated after checking pgp signature
+-sha256  382959c3bfa2765b5346232438650491b822a16607ff5699178aa1386e3878d4  mpc-0.35.tar.xz
++sha256  5994b855611f1dcd40f91791a2c3e29214d77e5726bc57625eea4e68aa774c88  mpc-0.36.tar.xz
+ sha256  ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6  COPYING
+diff -Naur buildroot-2026.11.org/package/mpd-mpc/mpd-mpc.mk buildroot-2026.11/package/mpd-mpc/mpd-mpc.mk
+--- buildroot-2026.11.org/package/mpd-mpc/mpd-mpc.mk	2026-12-16 16:10:55.536016216 +0100
++++ buildroot-2026.11/package/mpd-mpc/mpd-mpc.mk	2026-12-16 16:19:06.101000000 +0100
+@@ -5,7 +5,7 @@
+ ################################################################################
+ 
+ MPD_MPC_VERSION_MAJOR = 0
+-MPD_MPC_VERSION = $(MPD_MPC_VERSION_MAJOR).35
++MPD_MPC_VERSION = $(MPD_MPC_VERSION_MAJOR).36
+ MPD_MPC_SITE = http://www.musicpd.org/download/mpc/$(MPD_MPC_VERSION_MAJOR)
+ MPD_MPC_SOURCE = mpc-$(MPD_MPC_VERSION).tar.xz
+ MPD_MPC_LICENSE = GPL-2.0+

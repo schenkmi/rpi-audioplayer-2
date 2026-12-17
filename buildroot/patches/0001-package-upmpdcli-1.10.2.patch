@@ -1,0 +1,23 @@
+diff -Naur buildroot-2026.11.org/package/upmpdcli/upmpdcli.hash buildroot-2026.11/package/upmpdcli/upmpdcli.hash
+--- buildroot-2026.11.org/package/upmpdcli/upmpdcli.hash	2026-12-16 16:10:55.596991571 +0100
++++ buildroot-2026.11/package/upmpdcli/upmpdcli.hash	2026-12-16 16:12:49.709000000 +0100
+@@ -1,5 +1,5 @@
+-# From https://www.lesbonscomptes.com/upmpdcli/downloads/upmpdcli-1.9.7.tar.gz.sha256
+-sha256  7b10cc35cae9377c542aba3983dfd39e34b4dd5fff64512f54feb87e64cf8609  upmpdcli-1.9.7.tar.gz
++# From https://www.lesbonscomptes.com/upmpdcli/downloads/upmpdcli-1.10.2.tar.gz.sha256
++sha256  2366a0b9bedcac3dfa650afdf4b42c368824721da144388e020014cbffd12915  upmpdcli-1.10.2.tar.gz
+ 
+ # Hash for license file:
+ sha256  dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551  COPYING
+diff -Naur buildroot-2026.11.org/package/upmpdcli/upmpdcli.mk buildroot-2026.11/package/upmpdcli/upmpdcli.mk
+--- buildroot-2026.11.org/package/upmpdcli/upmpdcli.mk	2026-12-16 16:10:55.596998864 +0100
++++ buildroot-2026.11/package/upmpdcli/upmpdcli.mk	2026-12-16 16:12:29.250000000 +0100
+@@ -4,7 +4,7 @@
+ #
+ ################################################################################
+ 
+-UPMPDCLI_VERSION = 1.9.7
++UPMPDCLI_VERSION = 1.10.2
+ UPMPDCLI_SITE = https://www.lesbonscomptes.com/upmpdcli/downloads
+ UPMPDCLI_LICENSE = LGPL-2.1+
+ UPMPDCLI_LICENSE_FILES = COPYING

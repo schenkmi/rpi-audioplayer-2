@@ -6,13 +6,17 @@ NPROC:=$(shell nproc)
 ########################################
 # BUILDROOT
 ########################################
-BUILDROOT_VERSION=2026.08
+BUILDROOT_VERSION=2026.11
 BUILDROOT_XZ=buildroot-$(BUILDROOT_VERSION).tar.xz
 BUILDROOT_SRC_DIR=$(BUILDROOT_DIR)/buildroot-$(BUILDROOT_VERSION)
 BUILDROOT_INSTALL_DIR=$(BUILDROOT_SRC_DIR)/output
 LOCAL_NAME=$(BUILDROOT_XZ)
 BUILDROOT_EXTERNAL=../buildroot-external
-BUILDROOT_PATCH_LIST=../patches/0001-package-upmpdcli-1.9.18.patch
+BUILDROOT_PATCH_LIST=../patches/0001-package-upmpdcli-1.10.2.patch \
+                     ../patches/0001-package-libupnpp-1.0.5.patch \
+                     ../patches/0001-package-libnpupnp-6.3.3.patch \
+                     ../patches/0001-package-mpd-0.25.2.patch \
+                     ../patches/0001-package-mpd-mpc-0.36.patch
 
 ifneq (,$(filter $(PLATFORM),RPI3_64))
   BUILDROOTCFG=rpi3_64_defconfig

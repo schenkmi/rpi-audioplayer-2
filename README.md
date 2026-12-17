@@ -32,6 +32,17 @@ sudo dd if=RPI3_64-sdcard.img of=/dev/sdX bs=1M conv=fdatasync status=progress
 
 # Releases
 
+## 2026.12.16
+
+Buildroot: 2026.11
+upmpdcli:  1.10.2
+libupnpp:  1.0.5
+libnpupnp: 6.3.3
+mpd:       0.25.2
+mpd-mpc:   0.36
+
+Added kernel parameter net.ifnames=0 to cmdline.txt to disable predictable network interface names.
+
 ## 2026.09.25
 
 Buildroot: 2026.08
@@ -68,7 +79,7 @@ sudo picocom -b 115200 /dev/ttyUSB0
 
 ## Tag release
 ```bash
-git tag -a release_20260925 -m "Release 2026.09.25 Buildroot 2026.08"
+git tag -a release_20261216 -m "Release 2026.12.16 Buildroot 2026.11"
 git push --tags
 ```
 

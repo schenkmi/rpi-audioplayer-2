@@ -13,11 +13,19 @@ if [ ! -e "${GENIMAGE_CFG}" ]; then
 	FILES=()
 
 	for i in "${BINARIES_DIR}"/*.dtb "${BINARIES_DIR}"/rpi-firmware/*; do
+		# ignore literal globs that didn't match anything
+		[ -e "${i}" ] || continue
 		FILES+=( "${i#${BINARIES_DIR}/}" )
 	done
 
 	KERNEL=$(sed -n 's/^kernel=//p' "${BINARIES_DIR}/rpi-firmware/config.txt")
 	FILES+=( "${KERNEL}" )
+
+	# If config.txt calls for running U-Boot, include the boot
+	# script if any.
+	if [ "${KERNEL}" = "u-boot.bin" ] && [ -e "${BINARIES_DIR}/boot.scr" ]; then
+		FILES+=( "boot.scr" )
+	fi
 
 	BOOT_FILES=$(printf '\\t\\t\\t"%s",\\n' "${FILES[@]}")
 	sed "s|#BOOT_FILES#|${BOOT_FILES}|" "${BOARD_DIR}/genimage.cfg.in" \
@@ -34,7 +42,7 @@ ROOTPATH_TMP="$(mktemp -d)"
 
 rm -rf "${GENIMAGE_TMP}"
 
-# Start of added M.Schenk 2025.12.14
+# Start of added M.Schenk 2026.12.17
 sed -i '/# START_TAG_SCHENK/,/# END_TAG_SCHENK/d' "${BINARIES_DIR}/rpi-firmware/config.txt"
 
 # Remove conflicting or duplicate settings
@@ -62,7 +70,13 @@ audio=off
 # END_TAG_SCHENK
 EOF
 
-# End of added M.Schenk  2025.12.14
+# Add net.ifnames=0 to cmdline.txt if not already present
+CMDLINE="${BINARIES_DIR}/rpi-firmware/cmdline.txt"
+if ! grep -qw 'net.ifnames=0' "${CMDLINE}"; then
+    sed -i '1s/$/ net.ifnames=0/' "${CMDLINE}"
+fi
+
+# End of added M.Schenk  2026.12.17
 
 genimage \
 	--rootpath "${ROOTPATH_TMP}"   \

@@ -7,8 +7,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Buildroot-based UPnP/Openhome MediaPlayer for Raspberry Pi 64-bit using mpd and upmpdcli. The project produces bootable SD card images for RPI3 and RPI4.
 
 **Core packages:**
-- mpd 0.24.8 (Music Player Daemon)
-- upmpdcli 1.9.15 (UPnP renderer backend)
+- mpd 0.25.2 (Music Player Daemon)
+- upmpdcli 1.10.2 (UPnP renderer backend)
 - Custom ohupnpplayer (OpenHome/UPnP/DLNA player with Platinum SDK)
 
 ## Build Commands
