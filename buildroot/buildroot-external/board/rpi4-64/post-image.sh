@@ -42,7 +42,7 @@ ROOTPATH_TMP="$(mktemp -d)"
 
 rm -rf "${GENIMAGE_TMP}"
 
-# Start of added M.Schenk 2025.12.14
+# Start of added M.Schenk 2026.12.17
 sed -i '/# START_TAG_SCHENK/,/# END_TAG_SCHENK/d' "${BINARIES_DIR}/rpi-firmware/config.txt"
 
 # Remove conflicting or duplicate settings
@@ -70,7 +70,13 @@ audio=off
 # END_TAG_SCHENK
 EOF
 
-# End of added M.Schenk  2025.12.14
+# Add net.ifnames=0 to cmdline.txt if not already present
+CMDLINE="${BINARIES_DIR}/rpi-firmware/cmdline.txt"
+if ! grep -qw 'net.ifnames=0' "${CMDLINE}"; then
+    sed -i '1s/$/ net.ifnames=0/' "${CMDLINE}"
+fi
+
+# End of added M.Schenk  2026.12.17
 
 genimage \
 	--rootpath "${ROOTPATH_TMP}"   \
