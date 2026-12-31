@@ -32,6 +32,18 @@ sudo dd if=RPI3_64-sdcard.img of=/dev/sdX bs=1M conv=fdatasync status=progress
 
 # Releases
 
+## 2026.12.31
+
+Buildroot:      2026.11
+upmpdcli:       1.10.2
+libupnpp:       1.0.5
+libnpupnp:      6.3.3
+mpd:            0.25.2
+mpd-mpc:        0.36
+shairport-sync: 5.6.3
+
+- Added shairport-sync for AirPlay support.
+
 ## 2026.12.17
 
 Buildroot: 2026.11
@@ -80,7 +92,7 @@ sudo picocom -b 115200 /dev/ttyUSB0
 
 ## Tag release
 ```bash
-git tag -a release_20261217 -m "Release 2026.12.17 Buildroot 2026.11"
+git tag -a release_20261231 -m "Release 2026.12.31 Buildroot 2026.11"
 git push --tags
 ```
 
