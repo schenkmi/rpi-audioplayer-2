@@ -1,0 +1,28 @@
+#!/bin/sh
+# start: pause MPD and wait until it has released hw:0,0; stop: resume it
+FLAG=/var/run/mpd-paused-by-airplay
+PCM=/proc/asound/card0/pcm0p/sub0/status
+
+wait_closed() {
+	n=0
+	while [ "$(cat $PCM 2>/dev/null)" != "closed" ] && [ $n -lt 20 ]; do
+		sleep 0.1
+		n=$((n + 1))
+	done
+}
+
+case "$1" in
+start)
+	if mpc status | grep -q '\[playing\]'; then
+		mpc -q pause && touch $FLAG
+		wait_closed
+	fi
+	;;
+stop)
+	[ -f $FLAG ] || exit 0
+	rm -f $FLAG
+	wait_closed
+	mpc status | grep -q '\[paused\]' && mpc -q play
+	;;
+esac
+exit 0
